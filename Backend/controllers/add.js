@@ -1,6 +1,6 @@
 
 
-const addRepo = ()=>{
+const addRepo = async ()=>{
     console.log("new file added succesfully");  
 };
 

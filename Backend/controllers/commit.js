@@ -1,6 +1,6 @@
 
 
-const commitRepo = ()=>{
+const commitRepo = async ()=>{
     console.log("commit added");
 }
 

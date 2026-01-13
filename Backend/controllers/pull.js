@@ -1,6 +1,6 @@
 
 
-const pullRepo = () => {
+const pullRepo = async () => {
     console.log("pull request added succesfully");
 }
 

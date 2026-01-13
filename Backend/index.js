@@ -1,35 +1,51 @@
 const  yargs  = require("yargs");
-const {hidebin} = require('yargs/helpers');
+const {hideBin} = require('yargs/helpers');
 const { initRepo } = require("./controllers/init");
 const { addRepo } = require("./controllers/add");
 const { commitRepo } = require("./controllers/commit");
 const { pullRepo } = require("./controllers/pull");
+const { revertRepo } = require("./controllers/revert");
+const { pushRepo } = require("./controllers/push");
 
 
-yargs(hidebin(process.argv)).command(
+yargs(hideBin(process.argv)).command(
     "init",
     "Initialize the new gitbash repository",
     {},
     initRepo
 )
 .command(
-    "add <file> ",
+    "add <file>",
     "Added the file to the repository",
-    ()=>{yargs.positional("file")},
+    (yargs) => {
+        yargs.positional("file", {
+            describe: "File to add to the staging area",
+             type:"string"
+            })},
      addRepo
     )
 .command(
     "commit",
     "commit added succesfully",
-    {},
+    (yargs)=>{yargs.positional("message",{describe:"commit message", type:"string"})},
     commitRepo
 )
+.command("push",
+     "push commit from s3",
+     {},
+     pushRepo
+    )
 .command(
     "pull",
-    "pull request send succesfully",
+    "pull commit from s3",
     {},
-    pullRepo
-    
+     pullRepo
+    )
+.command(
+    "revert <commitID>",
+    "revert to a specific commit",
+    (yargs)=>{yargs.positional("commitID", {describe:"CommitID to revert to", type:"string"})},
+    revertRepo   
 )
 .demandCommand(1, "you need at least one command")
 .help().argv;
