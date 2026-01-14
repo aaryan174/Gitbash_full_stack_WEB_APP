@@ -22,13 +22,17 @@ yargs(hideBin(process.argv)).command(
             describe: "File to add to the staging area",
              type:"string"
             })},
-     addRepo
+     (argv) => {
+        addRepo(argv.file);
+     }
     )
 .command(
     "commit",
     "commit added succesfully",
     (yargs)=>{yargs.positional("message",{describe:"commit message", type:"string"})},
-    commitRepo
+    (argv) => {
+        commitRepo(argv.message);
+     }
 )
 .command("push",
      "push commit from s3",
